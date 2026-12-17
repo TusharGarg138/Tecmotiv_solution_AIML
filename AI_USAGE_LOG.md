@@ -13,6 +13,7 @@
 - 2026-12-17 — Asked AI to investigate repetitive SHAP reasons, group contributions by original input, and show magnitudes.
 - 2026-12-17 to 2026-12-18 — Asked AI to compare project documentation with the assignment brief, draft decision answers, and review submission readiness.
 - 2026-12-18 — Asked AI to make the Make targets work, troubleshoot dependency and API port conflicts, and align Markdown documentation.
+- 2026-12-18 — Shared GitHub Pages constraints and asked AI to prepare a static Pages frontend and deployment workflow while keeping the FastAPI/model backend separate.
 
 This log records the AI-assisted work captured in this conversation. It does not claim that AI completed the entire project. The author should add any AI use from outside this recorded history before submission.
 

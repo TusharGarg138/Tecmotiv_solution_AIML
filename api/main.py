@@ -1,11 +1,15 @@
 import os,joblib,pandas as pd
 from fastapi import FastAPI,HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from .schemas import Job
 from src.preprocessing import prepare_frame
 from src.decision_engine import decide
 from src.explain import explain_pipeline
 app=FastAPI(title='IMDX Transfer Failure Early Warning API',version='1.0')
+cors_origins=[origin.strip().rstrip('/') for origin in os.getenv('CORS_ORIGINS','').split(',') if origin.strip()]
+if cors_origins:
+ app.add_middleware(CORSMiddleware,allow_origins=cors_origins,allow_credentials=False,allow_methods=['GET','POST'],allow_headers=['Content-Type'])
 MODEL=joblib.load('models/champion_model.joblib') if os.path.exists('models/champion_model.joblib') else None
 META=__import__('json').load(open('models/model_metadata.json')) if os.path.exists('models/model_metadata.json') else {}
 def is_supported(d):

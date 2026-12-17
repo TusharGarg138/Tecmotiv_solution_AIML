@@ -1,26 +1,49 @@
-# Deployment status
+# GitHub Pages and API deployment
 
-## Current status
+## What GitHub Pages deploys
 
-The API and browser UI have been run and checked locally. **No public deployment has been completed**, so this project has no live public API URL to submit.
+GitHub Pages can serve the static frontend in `docs/index.html`. It cannot run
+Python, FastAPI, the trained model, or a database. The workflow at
+`.github/workflows/pages.yml` publishes the `docs/` folder when code is pushed to
+the `main` branch or when manually triggered.
 
-Docker packaging files are present, but a Docker image build has not been verified. A local address such as `127.0.0.1:8000` is not a public deployment.
+### Enable Pages
 
-## Local API
+1. Push the repository to GitHub. On a free GitHub plan, use a public repository
+   for GitHub Pages.
+2. Open **Repository Settings → Pages**.
+3. Set the build and deployment source to **GitHub Actions**.
+4. Push to `main`, or manually run **Actions → Deploy static frontend to GitHub
+   Pages → Run workflow**.
+5. Open the deployed URL shown in the workflow's deployment summary.
 
-After installing the project dependencies, run:
+The published folder must have an `index.html` at its root; `docs/index.html`
+satisfies this because the workflow uploads `docs/` as the Pages artifact.
 
-```powershell
-make api
-```
+## Prediction API requirement
 
-Open `http://127.0.0.1:8000/`. If port 8000 is occupied by a healthy instance of this API, the Make target reuses it; select a different port with `make api PORT=8001`.
+The Pages frontend needs a separately running public FastAPI backend to produce
+predictions. No backend has been publicly deployed yet. Until one is deployed,
+the site can load, but the prediction form cannot return live model results.
 
-## Deployment outline (not tested)
+Deploy the backend to a Python-capable host (for example Render) using:
 
-For a compatible Render web service, the suggested commands are:
+- Build command: `pip install -r requirements.txt`
+- Start command: `uvicorn api.main:app --host 0.0.0.0 --port $PORT`
 
-- Build: `pip install -r requirements.txt`
-- Start: `uvicorn api.main:app --host 0.0.0.0 --port $PORT`
+Set the backend environment variable `CORS_ORIGINS` to the Pages **origin**, for
+example `https://your-github-username.github.io`. For a project Pages URL, do not
+include its repository subpath. Configure the full origin in the deployment
+host's environment settings; `.env.example` is only a template.
 
-This is a deployment suggestion only. Before submission, publish the repository, deploy the service, and verify `/health`, `/docs`, and `/predict` using the public URL.
+Then open the Pages site and enter the deployed backend's HTTPS base URL in the
+“Prediction API base URL” field. Verify `/health`, `/docs`, and a `/predict`
+request against the deployed service. A local address such as
+`127.0.0.1:8000` is not reachable by public visitors.
+
+## Verification status
+
+- Local FastAPI API and browser UI: exercised.
+- Static GitHub Pages workflow: files added; not yet run on GitHub.
+- Public backend deployment and live Pages-to-API request: not completed.
+- Docker image build: not verified.

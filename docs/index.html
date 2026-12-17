@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2c">
+  <title>IMDX | Transfer risk</title>
+  <style>
+    :root{color-scheme:light;--ink:#17283b;--muted:#758396;--line:#e6ebf0;--paper:#fff;--canvas:#f3f6f8;--teal:#20a88a;--navy:#101c2c;--shadow:0 18px 50px #12243a0d}
+    *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1120px;margin:0 auto;padding:38px 24px 54px}
+    header{background:var(--navy);color:#fff;padding:17px max(calc((100vw - 1120px)/2),24px);display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-weight:750}.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#4de0b0,#138a82);display:grid;place-items:center;color:#0c2430}.subtitle{display:block;color:#94a2b3;font-size:10px;font-weight:500;letter-spacing:.08em}.toplink{color:#d5dde5;font-size:13px}
+    .eyebrow{color:#718092;font-size:11px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:12px 0 25px}.hero h1{font-size:clamp(30px,4vw,42px);line-height:1.12;letter-spacing:-.045em;margin:0 0 9px}.hero p{margin:0;color:var(--muted);max-width:640px}.tag{white-space:nowrap;padding:8px 12px;border:1px solid #dce5e7;border-radius:999px;background:#fff;color:#506173;font-size:12px}
+    .notice{border:1px solid #d9e8ee;border-left:4px solid #2996b0;background:#f2fafc;color:#466273;padding:12px 15px;border-radius:9px;font-size:12px;margin-bottom:20px}.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.8fr);gap:20px;align-items:start}.panel{background:var(--paper);border:1px solid #e8edf1;border-radius:15px;box-shadow:var(--shadow);padding:24px}.panel h2{margin:0 0 4px;font-size:17px}.intro{margin:0 0 20px;color:var(--muted);font-size:12px}.config{padding:15px;border:1px solid var(--line);border-radius:10px;background:#fafcfd;margin-bottom:20px}.config label,.field label{display:block;font-size:12px;font-weight:650;color:#35465a;margin-bottom:6px}.config p{font-size:11px;color:#8592a0;margin:6px 0 0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 14px}.field input,.field select,.config input{width:100%;height:41px;border:1px solid #dce3e9;border-radius:8px;background:#fff;padding:0 10px;color:#25364a;font:inherit;font-size:13px;outline:none}.field input:focus,.field select:focus,.config input:focus{border-color:#3ab89b;box-shadow:0 0 0 3px #30b7951c}.section{font-size:12px;font-weight:750;color:#536273;margin:19px 0 11px}.submit{margin-top:20px;width:100%;height:45px;border:0;border-radius:9px;background:var(--navy);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.submit:hover{background:#20364c}.submit:disabled{opacity:.6;cursor:wait}
+    .result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.badge{background:#edf8f5;color:#14866f;border-radius:999px;padding:5px 8px;font-size:10px;font-weight:750}.empty{text-align:center;border:1px dashed #d9e2e8;border-radius:11px;padding:28px 17px;background:#fafcfd}.empty-icon{margin:0 auto 12px;width:48px;height:48px;border-radius:15px;background:#eaf7f3;color:#168d74;display:grid;place-items:center;font-size:22px}.empty h3{margin:0 0 5px;font-size:14px}.empty p{margin:0;color:#8492a1;font-size:12px}.error{border:1px solid #f2d3ce;background:#fff4f2;color:#ad483a;padding:12px;border-radius:8px;font-size:12px}.risk-top{display:flex;align-items:center;gap:17px;padding:7px 0 19px}.gauge{--risk:0deg;width:88px;height:88px;flex:0 0 88px;border-radius:50%;background:conic-gradient(var(--teal) var(--risk),#e9eef1 0);display:grid;place-items:center;position:relative}.gauge:before{content:"";position:absolute;inset:7px;background:#fff;border-radius:50%}.gauge strong{position:relative;font-size:18px}.risk-copy small{color:#8592a0;font-size:11px}.risk-copy h3{margin:3px 0;font-size:16px}.pill{display:inline-block;padding:4px 8px;border-radius:999px;background:#edf8f5;color:#16866e;font-size:10px;font-weight:800}.pill.alert{background:#fff0ed;color:#c4513c}.pill.review{background:#fff6e5;color:#9a6a13}.reason-title{border-top:1px solid var(--line);padding-top:15px;font-size:12px;font-weight:750}.reasons{list-style:none;padding:0;margin:11px 0 0;display:grid;gap:8px}.reasons li{padding:10px;border:1px solid #edf0f2;border-radius:8px;font-size:11px;color:#566578}.version{border-top:1px solid var(--line);margin-top:15px;padding-top:11px;color:#98a3ae;font-size:10px;display:flex;justify-content:space-between}
+    footer{text-align:center;color:#98a3ae;font-size:10px;margin-top:22px}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.tag{white-space:normal}}
+    @media(max-width:520px){header{padding:14px 16px}main{padding:28px 14px 38px}.panel{padding:19px 16px}.fields{grid-template-columns:1fr}.toplink{font-size:11px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="IMDX home"><span class="mark">↗</span><span>IMDX<span class="subtitle">TRANSFER INTELLIGENCE</span></span></a>
+    <a class="toplink" href="https://github.com/TusharGarg138/Tecmotiv_solution_AIML">View source on GitHub ↗</a>
+  </header>
+  <main>
+    <div class="eyebrow">EARLY WARNING SYSTEM</div>
+    <section class="hero">
+      <div><h1>Know the risk<br>before the transfer.</h1><p>Estimate transfer failure risk and see the main feature contributions for each job.</p></div>
+      <span class="tag">Static GitHub Pages frontend · API required</span>
+    </section>
+    <div class="notice"><strong>Before estimating:</strong> GitHub Pages hosts this static interface only. Configure the HTTPS URL of a separately deployed IMDX API below. The API must allow this Pages site's origin through its CORS settings.</div>
+    <div class="layout">
+      <section class="panel">
+        <h2>Transfer details</h2>
+        <p class="intro">Enter the values known when the transfer job starts.</p>
+        <div class="config">
+          <label for="api-url">Prediction API base URL</label>
+          <input id="api-url" type="url" inputmode="url" placeholder="https://your-api-host.example.com" autocomplete="url">
+          <p>Enter the API host only (not the <code>/predict</code> path). This setting is saved in this browser.</p>
+        </div>
+        <form id="form">
+          <div class="section">File and destination</div>
+          <div class="fields">
+            <div class="field"><label for="tenant_id">Tenant ID</label><input id="tenant_id" name="tenant_id" value="tenant_008" required></div>
+            <div class="field"><label for="file_type">File type</label><input id="file_type" name="file_type" value="csv" required></div>
+            <div class="field"><label for="size_mb">File size (MB)</label><input id="size_mb" name="size_mb" type="number" min="0" step=".01" value="100" required></div>
+            <div class="field"><label for="chunk_size_mb">Chunk size (MB)</label><input id="chunk_size_mb" name="chunk_size_mb" type="number" min="0" step="1" value="16" required></div>
+            <div class="field"><label for="protocol">Transfer protocol</label><select id="protocol" name="protocol"><option>https</option><option>sftp</option><option>s3</option><option>gcs</option><option>azure-blob</option></select></div>
+            <div class="field"><label for="source">Submission source</label><select id="source" name="source"><option>api</option><option>upload</option><option>scheduled</option><option>partner-push</option></select></div>
+            <div class="field"><label for="region">Destination region</label><input id="region" name="region" value="us-east-1" required></div>
+            <div class="field"><label for="job_start_ts">Start timestamp (UTC)</label><input id="job_start_ts" name="job_start_ts" value="2026-07-01 12:00:00" required></div>
+          </div>
+          <div class="section">Current system conditions</div>
+          <div class="fields">
+            <div class="field"><label for="concurrent_jobs">Active tenant jobs</label><input id="concurrent_jobs" name="concurrent_jobs" type="number" min="0" step="1" value="2" required></div>
+            <div class="field"><label for="queue_depth">System queue depth</label><input id="queue_depth" name="queue_depth" type="number" min="0" step="1" value="10" required></div>
+            <div class="field"><label for="dest_latency_ms">Destination latency (ms)</label><input id="dest_latency_ms" name="dest_latency_ms" type="number" min="0" step="1" value="100" required></div>
+            <div class="field"><label for="quota_warning">Quota warning</label><select id="quota_warning" name="quota_warning"><option value="0">No warning</option><option value="1">Warning active</option></select></div>
+            <div class="field"><label for="hour_of_day">Start hour (0–23)</label><input id="hour_of_day" name="hour_of_day" type="number" min="0" max="23" value="12" required></div>
+            <div class="field"><label for="day_of_week">Day of week (Mon 0–Sun 6)</label><input id="day_of_week" name="day_of_week" type="number" min="0" max="6" value="2" required></div>
+          </div>
+          <button class="submit" id="submit" type="submit">Estimate transfer risk</button>
+        </form>
+      </section>
+      <aside class="panel" aria-live="polite">
+        <div class="result-head"><h2>Risk assessment</h2><span class="badge" id="status">READY</span></div>
+        <div id="result"><div class="empty"><div class="empty-icon" aria-hidden="true">⌁</div><h3>Your result will appear here</h3><p>Connect an API and submit transfer details to see a prediction.</p></div></div>
+        <footer>Decision support only; estimates do not guarantee a transfer outcome.</footer>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const form=document.getElementById('form');
+    const apiInput=document.getElementById('api-url');
+    const result=document.getElementById('result');
+    const statusBadge=document.getElementById('status');
+    const submit=document.getElementById('submit');
+    const numericFields=['size_mb','hour_of_day','day_of_week','concurrent_jobs','queue_depth','dest_latency_ms','chunk_size_mb','quota_warning'];
+    const storageKey='imdx-api-base-url';
+    try{apiInput.value=localStorage.getItem(storageKey)||''}catch(_error){}
+    apiInput.addEventListener('change',()=>{try{localStorage.setItem(storageKey,apiInput.value.trim())}catch(_error){}});
+
+    function showError(message){
+      result.replaceChildren();
+      const box=document.createElement('div');box.className='error';box.textContent=message;
+      result.append(box);statusBadge.textContent='NEEDS SETUP';
+    }
+
+    function renderPrediction(data){
+      result.replaceChildren();
+      const wrap=document.createElement('div');
+      const top=document.createElement('div');top.className='risk-top';
+      const gauge=document.createElement('div');gauge.className='gauge';
+      gauge.style.setProperty('--risk',`${Math.max(0,Math.min(100,data.p_fail*100))}%`);
+      const percent=document.createElement('strong');percent.textContent=`${(data.p_fail*100).toFixed(1)}%`;gauge.append(percent);
+      const copy=document.createElement('div');copy.className='risk-copy';
+      const caption=document.createElement('small');caption.textContent='Predicted failure probability';
+      const title=document.createElement('h3');title.textContent='Transfer risk';
+      const pill=document.createElement('span');pill.className=`pill ${data.decision===1?'alert':data.decision===-1?'review':''}`;
+      pill.textContent=data.decision===1?'HIGH RISK':data.decision===0?'LOW RISK':'REVIEW REQUIRED';
+      copy.append(caption,title,pill);top.append(gauge,copy);wrap.append(top);
+      const heading=document.createElement('div');heading.className='reason-title';heading.textContent='Top model factors';wrap.append(heading);
+      const list=document.createElement('ul');list.className='reasons';
+      for(const reason of data.reasons||[]){const item=document.createElement('li');item.textContent=reason;list.append(item)}
+      wrap.append(list);
+      const version=document.createElement('div');version.className='version';
+      const label=document.createElement('span');label.textContent='MODEL VERSION';
+      const value=document.createElement('strong');value.textContent=data.model_version||'v1.0';
+      version.append(label,value);wrap.append(version);result.append(wrap);statusBadge.textContent='COMPLETE';
+    }
+
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      const baseUrl=apiInput.value.trim().replace(/\/+$/,'');
+      if(!baseUrl){showError('Enter the HTTPS base URL of your deployed prediction API first.');return}
+      let parsed;
+      try{parsed=new URL(baseUrl)}catch(_error){showError('Enter a valid API base URL, such as https://your-api.example.com.');return}
+      if(parsed.protocol!=='https:'&&parsed.hostname!=='localhost'&&parsed.hostname!=='127.0.0.1'){
+        showError('GitHub Pages requires an HTTPS API URL.');return
+      }
+      const payload=Object.fromEntries(new FormData(form));
+      numericFields.forEach(key=>payload[key]=Number(payload[key]));
+      payload.job_id=`pages-${Date.now()}`;
+      submit.disabled=true;submit.textContent='Checking transfer...';statusBadge.textContent='WORKING';
+      result.innerHTML='<div class="empty"><div class="empty-icon" aria-hidden="true">…</div><h3>Analyzing transfer</h3><p>Requesting a prediction from the configured API.</p></div>';
+      try{
+        const response=await fetch(`${baseUrl}/predict`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        const data=await response.json();
+        if(!response.ok)throw new Error(typeof data.detail==='string'?data.detail:`API request failed (${response.status}).`);
+        renderPrediction(data);
+      }catch(error){
+        const message=error instanceof TypeError
+          ?'Could not reach the API. Confirm the URL is correct, the API is running, and its CORS_ORIGINS setting allows this GitHub Pages origin.'
+          :error.message;
+        showError(message);
+      }finally{submit.disabled=false;submit.textContent='Estimate transfer risk'}
+    });
+  </script>
+</body>
+</html>
