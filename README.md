@@ -55,7 +55,7 @@ To enable it:
 3. Push to `main` or run **Actions → Deploy static frontend to GitHub Pages → Run workflow**.
 4. Open the Pages URL shown in the workflow deployment output.
 
-The browser UI sends requests to `/health` and `/predict` on the same origin, so users do not need to configure an API URL. For local use, start `make api` and open <http://127.0.0.1:8000/>; the FastAPI app serves both the UI and model. GitHub Pages can publish the static files but cannot run the Python API/model, so the Pages copy cannot make predictions by itself. To enable hosted predictions without asking users for a URL, host the frontend and API together on one origin. No public backend deployment is currently configured.
+For local use, start `make api` and open <http://127.0.0.1:8000/>; the FastAPI app serves both the UI and model. GitHub Pages can publish the static files but cannot run the Python API/model, so it requires a separately deployed API to make predictions. Enter that service's base URL in the Pages UI's **Prediction API URL** field; the setting is saved in that browser. Configure the API's `CORS_ORIGINS` to allow the exact Pages origin. Alternatively, host the FastAPI app and UI together on one origin. No public backend deployment is currently configured.
 
 ## Outputs and evaluation
 
