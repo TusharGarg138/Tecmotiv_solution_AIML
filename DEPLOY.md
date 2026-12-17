@@ -22,15 +22,16 @@ satisfies this because the workflow uploads `docs/` as the Pages artifact.
 
 ## Prediction API requirement
 
-The browser UI calls `/health` and `/predict` on its own origin; it has no API
-URL setting. For local use, run `make api` and open `http://127.0.0.1:8000/`.
-The FastAPI process serves the UI and model together.
+The FastAPI-served UI calls `/health` and `/predict` on its own origin. For
+local use, run `make api` and open `http://127.0.0.1:8000/`.
 
 GitHub Pages can publish the static files but cannot run the Python API/model.
-Consequently, a Pages-only deployment cannot return live predictions. To host a
-working browser UI without asking users for a URL, deploy the frontend and API
-together on one origin (for example, deploy this FastAPI application to a
-Python-capable host).
+A Pages-only deployment cannot return live predictions. Deploy the API to a
+Python-capable host, set `CORS_ORIGINS` to the exact GitHub Pages origin (for
+example, `https://your-user.github.io`), and enter the deployed API's base URL
+in the **Prediction API URL** field on the Pages site. The URL is saved in that
+browser. Alternatively, deploy the FastAPI application to a Python-capable
+host and use its root URL; the frontend and API then share one origin.
 
 Deploy the application to a Python-capable host (for example Render) using:
 
