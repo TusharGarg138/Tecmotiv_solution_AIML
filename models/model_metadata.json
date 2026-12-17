@@ -1,0 +1,154 @@
+{
+  "model_version": "v1.0",
+  "champion": "xgboost",
+  "predictors": [
+    "tenant_id",
+    "file_type",
+    "size_mb",
+    "protocol",
+    "source",
+    "region",
+    "job_start_ts",
+    "hour_of_day",
+    "day_of_week",
+    "concurrent_jobs",
+    "queue_depth",
+    "dest_latency_ms",
+    "chunk_size_mb",
+    "quota_warning"
+  ],
+  "leakage_columns": [
+    "actual_duration_s",
+    "retry_count",
+    "partial_bytes_transferred",
+    "error_code"
+  ],
+  "ranges": {
+    "size_mb": [
+      0.1,
+      50000.0
+    ],
+    "hour_of_day": [
+      0.0,
+      23.0
+    ],
+    "day_of_week": [
+      0.0,
+      6.0
+    ],
+    "concurrent_jobs": [
+      0.0,
+      20.0
+    ],
+    "queue_depth": [
+      0.0,
+      150.0
+    ],
+    "dest_latency_ms": [
+      0.0,
+      7502.0
+    ],
+    "chunk_size_mb": [
+      4.0,
+      64.0
+    ]
+  },
+  "categories": {
+    "tenant_id": [
+      "tenant_001",
+      "tenant_002",
+      "tenant_003",
+      "tenant_004",
+      "tenant_005",
+      "tenant_006",
+      "tenant_007",
+      "tenant_008",
+      "tenant_009",
+      "tenant_010",
+      "tenant_011",
+      "tenant_012",
+      "tenant_013",
+      "tenant_014",
+      "tenant_015",
+      "tenant_016",
+      "tenant_017",
+      "tenant_018",
+      "tenant_019",
+      "tenant_020",
+      "tenant_021",
+      "tenant_022",
+      "tenant_023",
+      "tenant_024",
+      "tenant_025",
+      "tenant_026",
+      "tenant_027",
+      "tenant_028",
+      "tenant_029",
+      "tenant_030",
+      "tenant_031",
+      "tenant_032",
+      "tenant_033",
+      "tenant_034",
+      "tenant_035",
+      "tenant_036",
+      "tenant_037",
+      "tenant_038",
+      "tenant_039",
+      "tenant_040",
+      "tenant_041",
+      "tenant_042",
+      "tenant_043",
+      "tenant_044",
+      "tenant_045",
+      "tenant_046",
+      "tenant_047",
+      "tenant_048",
+      "tenant_049",
+      "tenant_050",
+      "tenant_051",
+      "tenant_052",
+      "tenant_053",
+      "tenant_054",
+      "tenant_055",
+      "tenant_056",
+      "tenant_057",
+      "tenant_058",
+      "tenant_059",
+      "tenant_060"
+    ],
+    "file_type": [
+      "csv",
+      "json",
+      "parquet",
+      "pdf",
+      "tar.gz",
+      "xlsx",
+      "xml",
+      "zip"
+    ],
+    "protocol": [
+      "azure-blob",
+      "gcs",
+      "https",
+      "s3",
+      "sftp"
+    ],
+    "source": [
+      "api",
+      "partner-push",
+      "scheduled",
+      "upload"
+    ],
+    "region": [
+      "ap-southeast-1",
+      "eu-central-1",
+      "eu-west-1",
+      "us-east-1",
+      "us-west-2"
+    ],
+    "quota_warning": [
+      "0",
+      "1"
+    ]
+  }
+}

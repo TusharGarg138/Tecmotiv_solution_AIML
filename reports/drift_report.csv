@@ -1,0 +1,14 @@
+feature,type,psi,ks,unseen,severity
+size_mb,numeric,0.0493057622838069,0.07977500000000004,False,low
+hour_of_day,numeric,0.12002037074454548,0.04970000000000002,False,medium
+day_of_week,numeric,0.1310836483242607,0.11667500000000003,False,medium
+concurrent_jobs,numeric,0.08353681600721061,0.06627499999999997,False,low
+queue_depth,numeric,0.15432374099390078,0.11907499999999999,False,medium
+dest_latency_ms,numeric,0.07532691334907328,0.057499999999999996,False,low
+chunk_size_mb,numeric,0.014320989278129838,0.04254999999999998,False,low
+tenant_id,categorical,0.0,,True,low
+file_type,categorical,0.0,,True,low
+protocol,categorical,0.0,,True,low
+source,categorical,0.0,,True,low
+region,categorical,0.0,,True,low
+quota_warning,categorical,0.0,,True,low

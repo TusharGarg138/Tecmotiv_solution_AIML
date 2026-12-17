@@ -1,0 +1,10 @@
+{
+  "may": {
+    "always_alert_cost": 1.587125748502994,
+    "note": "Champion bootstrap requires a frozen month-specific prediction file; see NOT_VERIFIED.md."
+  },
+  "june": {
+    "always_alert_cost": 1.6034406050719265,
+    "note": "Champion bootstrap requires a frozen month-specific prediction file; see NOT_VERIFIED.md."
+  }
+}

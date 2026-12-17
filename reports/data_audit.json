@@ -1,0 +1,81 @@
+{
+  "shape": [
+    40000,
+    20
+  ],
+  "columns": [
+    "job_id",
+    "tenant_id",
+    "file_type",
+    "size_mb",
+    "protocol",
+    "source",
+    "region",
+    "job_start_ts",
+    "hour_of_day",
+    "day_of_week",
+    "concurrent_jobs",
+    "queue_depth",
+    "dest_latency_ms",
+    "chunk_size_mb",
+    "quota_warning",
+    "actual_duration_s",
+    "retry_count",
+    "partial_bytes_transferred",
+    "error_code",
+    "failed"
+  ],
+  "dtypes": {
+    "job_id": "object",
+    "tenant_id": "object",
+    "file_type": "object",
+    "size_mb": "float64",
+    "protocol": "object",
+    "source": "object",
+    "region": "object",
+    "job_start_ts": "object",
+    "hour_of_day": "int64",
+    "day_of_week": "int64",
+    "concurrent_jobs": "int64",
+    "queue_depth": "int64",
+    "dest_latency_ms": "int64",
+    "chunk_size_mb": "int64",
+    "quota_warning": "int64",
+    "actual_duration_s": "int64",
+    "retry_count": "int64",
+    "partial_bytes_transferred": "int64",
+    "error_code": "object",
+    "failed": "int64"
+  },
+  "missing": {
+    "job_id": 0,
+    "tenant_id": 0,
+    "file_type": 0,
+    "size_mb": 0,
+    "protocol": 0,
+    "source": 0,
+    "region": 0,
+    "job_start_ts": 0,
+    "hour_of_day": 0,
+    "day_of_week": 0,
+    "concurrent_jobs": 0,
+    "queue_depth": 0,
+    "dest_latency_ms": 0,
+    "chunk_size_mb": 0,
+    "quota_warning": 0,
+    "actual_duration_s": 0,
+    "retry_count": 0,
+    "partial_bytes_transferred": 0,
+    "error_code": 31821,
+    "failed": 0
+  },
+  "duplicates": 0,
+  "target_distribution": {
+    "0": 31821,
+    "1": 8179
+  },
+  "date_range": [
+    "2026-01-01 00:01:00",
+    "2026-06-30 23:54:00"
+  ]
+}

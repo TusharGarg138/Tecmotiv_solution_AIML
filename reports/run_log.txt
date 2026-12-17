@@ -1,0 +1,88 @@
+{
+  "shape": [
+    40000,
+    20
+  ],
+  "columns": [
+    "job_id",
+    "tenant_id",
+    "file_type",
+    "size_mb",
+    "protocol",
+    "source",
+    "region",
+    "job_start_ts",
+    "hour_of_day",
+    "day_of_week",
+    "concurrent_jobs",
+    "queue_depth",
+    "dest_latency_ms",
+    "chunk_size_mb",
+    "quota_warning",
+    "actual_duration_s",
+    "retry_count",
+    "partial_bytes_transferred",
+    "error_code",
+    "failed"
+  ],
+  "dtypes": {
+    "job_id": "object",
+    "tenant_id": "object",
+    "file_type": "object",
+    "size_mb": "float64",
+    "protocol": "object",
+    "source": "object",
+    "region": "object",
+    "job_start_ts": "object",
+    "hour_of_day": "int64",
+    "day_of_week": "int64",
+    "concurrent_jobs": "int64",
+    "queue_depth": "int64",
+    "dest_latency_ms": "int64",
+    "chunk_size_mb": "int64",
+    "quota_warning": "int64",
+    "actual_duration_s": "int64",
+    "retry_count": "int64",
+    "partial_bytes_transferred": "int64",
+    "error_code": "object",
+    "failed": "int64"
+  },
+  "missing": {
+    "job_id": 0,
+    "tenant_id": 0,
+    "file_type": 0,
+    "size_mb": 0,
+    "protocol": 0,
+    "source": 0,
+    "region": 0,
+    "job_start_ts": 0,
+    "hour_of_day": 0,
+    "day_of_week": 0,
+    "concurrent_jobs": 0,
+    "queue_depth": 0,
+    "dest_latency_ms": 0,
+    "chunk_size_mb": 0,
+    "quota_warning": 0,
+    "actual_duration_s": 0,
+    "retry_count": 0,
+    "partial_bytes_transferred": 0,
+    "error_code": 31821,
+    "failed": 0
+  },
+  "duplicates": 0,
+  "target_distribution": {
+    "0": 31821,
+    "1": 8179
+  },
+  "date_range": [
+    "2026-01-01 00:01:00",
+    "2026-06-30 23:54:00"
+  ]
+}
+      model          split  roc_auc   pr_auc    brier      ece  realized_cost  alert_rate  review_rate  precision   recall       f1          confusion_matrix
+      dummy         random 0.500000 0.204500 0.162680 0.000031       1.591000    1.000000          0.0   0.204500 1.000000 0.339560    [[0, 6364], [0, 1636]]
+   logistic         random 0.621027 0.299770 0.157393 0.006470       1.586250    0.990750          0.0   0.205778 0.996944 0.341142   [[69, 6295], [5, 1631]]
+    xgboost         random 0.630864 0.297340 0.157108 0.009183       1.581250    0.985500          0.0   0.206621 0.995721 0.342227  [[109, 6255], [7, 1629]]
+extra_trees         random 0.601469 0.279847 0.159195 0.005313       1.603000    0.978500          0.0   0.206438 0.987775 0.341505 [[152, 6212], [20, 1616]]
+    xgboost       temporal 0.621936 0.280636 0.154151 0.012621       1.590250    0.988625          0.0   0.199520 0.998102 0.332561   [[88, 6331], [3, 1578]]
+    xgboost tenant_grouped 0.617849 0.298262 0.162395 0.018566       1.579267    0.998862          0.0   0.211998 0.998807 0.349760    [[7, 6226], [2, 1675]]

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.env
+# The supplied dataset, generated model, and evidence artifacts are intentionally
+# kept trackable for a clone that can run immediately.
