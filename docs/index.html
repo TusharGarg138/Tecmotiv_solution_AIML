@@ -27,18 +27,12 @@
     <div class="eyebrow">EARLY WARNING SYSTEM</div>
     <section class="hero">
       <div><h1>Know the risk<br>before the transfer.</h1><p>Estimate transfer failure risk and see the main feature contributions for each job.</p></div>
-      <span class="tag">Static GitHub Pages frontend · API required</span>
+      <span class="tag">Same-origin prediction API</span>
     </section>
-    <div class="notice"><strong>Before estimating:</strong> GitHub Pages hosts this static interface only. Configure the HTTPS URL of a separately deployed IMDX API below. The API must allow this Pages site's origin through its CORS settings.</div>
     <div class="layout">
       <section class="panel">
         <h2>Transfer details</h2>
         <p class="intro">Enter the values known when the transfer job starts.</p>
-        <div class="config">
-          <label for="api-url">Prediction API base URL</label>
-          <input id="api-url" type="url" inputmode="url" placeholder="https://your-api-host.example.com" autocomplete="url">
-          <p>Enter the API host only (not the <code>/predict</code> path). This setting is saved in this browser.</p>
-        </div>
         <form id="form">
           <div class="section">File and destination</div>
           <div class="fields">
@@ -64,27 +58,34 @@
         </form>
       </section>
       <aside class="panel" aria-live="polite">
-        <div class="result-head"><h2>Risk assessment</h2><span class="badge" id="status">READY</span></div>
-        <div id="result"><div class="empty"><div class="empty-icon" aria-hidden="true">⌁</div><h3>Your result will appear here</h3><p>Connect an API and submit transfer details to see a prediction.</p></div></div>
+        <div class="result-head"><h2>Risk assessment</h2><span class="badge" id="status">CHECKING</span></div>
+        <div id="result"><div class="empty"><div class="empty-icon" aria-hidden="true">⌁</div><h3>Your result will appear here</h3><p>Enter the transfer details, then run an estimate to see the risk and its main drivers.</p></div></div>
         <footer>Decision support only; estimates do not guarantee a transfer outcome.</footer>
       </aside>
     </div>
   </main>
   <script>
     const form=document.getElementById('form');
-    const apiInput=document.getElementById('api-url');
     const result=document.getElementById('result');
     const statusBadge=document.getElementById('status');
     const submit=document.getElementById('submit');
     const numericFields=['size_mb','hour_of_day','day_of_week','concurrent_jobs','queue_depth','dest_latency_ms','chunk_size_mb','quota_warning'];
-    const storageKey='imdx-api-base-url';
-    try{apiInput.value=localStorage.getItem(storageKey)||''}catch(_error){}
-    apiInput.addEventListener('change',()=>{try{localStorage.setItem(storageKey,apiInput.value.trim())}catch(_error){}});
-
     function showError(message){
       result.replaceChildren();
       const box=document.createElement('div');box.className='error';box.textContent=message;
-      result.append(box);statusBadge.textContent='NEEDS SETUP';
+      result.append(box);statusBadge.textContent='UNAVAILABLE';
+    }
+
+    async function checkApi(){
+      try{
+        const response=await fetch('/health');
+        const health=await response.json();
+        if(!response.ok||health.status!=='ok')throw new Error('The prediction model is not ready.');
+        statusBadge.textContent='READY';
+      }catch(_error){
+        statusBadge.textContent='NEEDS SETUP';
+        showError('The prediction API is not available at this address. Run the app with `make api` or host the frontend and API together.');
+      }
     }
 
     function renderPrediction(data){
@@ -112,30 +113,24 @@
 
     form.addEventListener('submit',async event=>{
       event.preventDefault();
-      const baseUrl=apiInput.value.trim().replace(/\/+$/,'');
-      if(!baseUrl){showError('Enter the HTTPS base URL of your deployed prediction API first.');return}
-      let parsed;
-      try{parsed=new URL(baseUrl)}catch(_error){showError('Enter a valid API base URL, such as https://your-api.example.com.');return}
-      if(parsed.protocol!=='https:'&&parsed.hostname!=='localhost'&&parsed.hostname!=='127.0.0.1'){
-        showError('GitHub Pages requires an HTTPS API URL.');return
-      }
       const payload=Object.fromEntries(new FormData(form));
       numericFields.forEach(key=>payload[key]=Number(payload[key]));
-      payload.job_id=`pages-${Date.now()}`;
+      payload.job_id=`ui-${Date.now()}`;
       submit.disabled=true;submit.textContent='Checking transfer...';statusBadge.textContent='WORKING';
-      result.innerHTML='<div class="empty"><div class="empty-icon" aria-hidden="true">…</div><h3>Analyzing transfer</h3><p>Requesting a prediction from the configured API.</p></div>';
+      result.innerHTML='<div class="empty"><div class="empty-icon" aria-hidden="true">…</div><h3>Analyzing transfer</h3><p>Requesting a prediction from the IMDX risk model.</p></div>';
       try{
-        const response=await fetch(`${baseUrl}/predict`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        const response=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
         const data=await response.json();
         if(!response.ok)throw new Error(typeof data.detail==='string'?data.detail:`API request failed (${response.status}).`);
         renderPrediction(data);
       }catch(error){
         const message=error instanceof TypeError
-          ?'Could not reach the API. Confirm the URL is correct, the API is running, and its CORS_ORIGINS setting allows this GitHub Pages origin.'
+          ?'Could not reach the prediction API. Run the app with `make api` or host the frontend and API together.'
           :error.message;
         showError(message);
       }finally{submit.disabled=false;submit.textContent='Estimate transfer risk'}
     });
+    checkApi();
   </script>
 </body>
 </html>

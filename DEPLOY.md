@@ -22,24 +22,24 @@ satisfies this because the workflow uploads `docs/` as the Pages artifact.
 
 ## Prediction API requirement
 
-The Pages frontend needs a separately running public FastAPI backend to produce
-predictions. No backend has been publicly deployed yet. Until one is deployed,
-the site can load, but the prediction form cannot return live model results.
+The browser UI calls `/health` and `/predict` on its own origin; it has no API
+URL setting. For local use, run `make api` and open `http://127.0.0.1:8000/`.
+The FastAPI process serves the UI and model together.
 
-Deploy the backend to a Python-capable host (for example Render) using:
+GitHub Pages can publish the static files but cannot run the Python API/model.
+Consequently, a Pages-only deployment cannot return live predictions. To host a
+working browser UI without asking users for a URL, deploy the frontend and API
+together on one origin (for example, deploy this FastAPI application to a
+Python-capable host).
+
+Deploy the application to a Python-capable host (for example Render) using:
 
 - Build command: `pip install -r requirements.txt`
 - Start command: `uvicorn api.main:app --host 0.0.0.0 --port $PORT`
 
-Set the backend environment variable `CORS_ORIGINS` to the Pages **origin**, for
-example `https://your-github-username.github.io`. For a project Pages URL, do not
-include its repository subpath. Configure the full origin in the deployment
-host's environment settings; `.env.example` is only a template.
-
-Then open the Pages site and enter the deployed backend's HTTPS base URL in the
-“Prediction API base URL” field. Verify `/health`, `/docs`, and a `/predict`
-request against the deployed service. A local address such as
-`127.0.0.1:8000` is not reachable by public visitors.
+No CORS configuration is needed when the UI and API share an origin. Verify
+`/health`, `/docs`, and a `/predict` request against the deployed service. A
+local address such as `127.0.0.1:8000` is not reachable by public visitors.
 
 ## Verification status
 
