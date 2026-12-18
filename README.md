@@ -55,7 +55,7 @@ To enable it:
 3. Push to `main` or run **Actions → Deploy static frontend to GitHub Pages → Run workflow**.
 4. Open the Pages URL shown in the workflow deployment output.
 
-For local use, start `make api` and open <http://127.0.0.1:8000/>; the FastAPI app serves both the UI and model. GitHub Pages can publish the static files but cannot run the Python API/model, so it requires a separately deployed API to make predictions. Enter that service's base URL in the Pages UI's **Prediction API URL** field; the setting is saved in that browser. Configure the API's `CORS_ORIGINS` to allow the exact Pages origin. Alternatively, host the FastAPI app and UI together on one origin. No public backend deployment is currently configured.
+The GitHub Pages UI runs the trained model in the browser, so it can calculate predictions without a separate API deployment; the model file is public, while submitted values remain on the device. After retraining, regenerate `docs/browser_model.json` with `python scripts/export_browser_model.py` (`make run` does this automatically). For local API use, start `make api` and open <http://127.0.0.1:8000/>; the FastAPI app serves the UI, prediction endpoints, and Swagger docs.
 
 ## Outputs and evaluation
 

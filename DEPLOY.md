@@ -2,8 +2,8 @@
 
 ## What GitHub Pages deploys
 
-GitHub Pages can serve the static frontend in `docs/index.html`. It cannot run
-Python, FastAPI, the trained model, or a database. The workflow at
+GitHub Pages can serve the static frontend and exported browser model in
+`docs/`. It cannot run Python, FastAPI, or a database. The workflow at
 `.github/workflows/pages.yml` publishes the `docs/` folder when code is pushed to
 the `main` branch or when manually triggered.
 
@@ -20,20 +20,23 @@ the `main` branch or when manually triggered.
 The published folder must have an `index.html` at its root; `docs/index.html`
 satisfies this because the workflow uploads `docs/` as the Pages artifact.
 
-## Prediction API requirement
+## GitHub Pages predictions
 
-The FastAPI-served UI calls `/health` and `/predict` on its own origin. For
-local use, run `make api` and open `http://127.0.0.1:8000/`.
+The static Pages UI runs model inference in the visitor's browser, so it does
+not require a separately hosted prediction API or CORS configuration. Inputs
+stay in the browser. The trained model is shipped as
+`docs/browser_model.json`, which is publicly downloadable with the site.
 
-GitHub Pages can publish the static files but cannot run the Python API/model.
-A Pages-only deployment cannot return live predictions. Deploy the API to a
-Python-capable host, set `CORS_ORIGINS` to the exact GitHub Pages origin (for
-example, `https://your-user.github.io`), and enter the deployed API's base URL
-in the **Prediction API URL** field on the Pages site. The URL is saved in that
-browser. Alternatively, deploy the FastAPI application to a Python-capable
-host and use its root URL; the frontend and API then share one origin.
+After retraining the model, regenerate the browser artifact with
+`python scripts/export_browser_model.py` before deploying the Pages site. The
+`make run` target does this automatically.
 
-Deploy the application to a Python-capable host (for example Render) using:
+For local use, `make api` still runs the FastAPI service and its UI at
+`http://127.0.0.1:8000/`. Deploy that service to a Python-capable host only if
+you need the API endpoints or Swagger documentation.
+
+If you also want to deploy the API application to a Python-capable host (for
+example Render), use:
 
 - Build command: `pip install -r requirements.txt`
 - Start command: `uvicorn api.main:app --host 0.0.0.0 --port $PORT`
@@ -42,9 +45,9 @@ No CORS configuration is needed when the UI and API share an origin. Verify
 `/health`, `/docs`, and a `/predict` request against the deployed service. A
 local address such as `127.0.0.1:8000` is not reachable by public visitors.
 
-## Verification status
+## Verification
 
-- Local FastAPI API and browser UI: exercised.
-- Static GitHub Pages workflow: files added; not yet run on GitHub.
-- Public backend deployment and live Pages-to-API request: not completed.
-- Docker image build: not verified.
+The browser model can be parity-tested against the FastAPI endpoint with
+`python -m pytest -q tests/test_browser_model.py`. The live Pages site should
+also be checked after deploying changes from `main`. The Docker image build has
+not been verified.
