@@ -31,6 +31,7 @@ run:
 	$(PYTHON) -m src.data_audit
 	$(PYTHON) -m src.train
 	$(PYTHON) scripts/generate_submission_evidence.py
+	$(PYTHON) scripts/export_browser_model.py
 
 test:
 	$(PYTHON) -m pytest -q
